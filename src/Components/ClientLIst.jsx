@@ -2,16 +2,11 @@ import React, { useEffect, useState } from "react";
 import { 
   Users, 
   Search, 
-  Calendar,
   Clock,
   FileText,
-  Filter,
   Download,
   Eye,
   Phone,
-  Mail,
-  MapPin,
-  Activity,
   ShieldCheck
 } from "lucide-react";
 import { apiRequest, readDepartmentId } from "../reusable";
@@ -576,7 +571,6 @@ const ClientList = () => {
                           color: 'white',
                           fontSize: '0.85rem',
                           fontWeight: '700',
-                          flexShrink: 0
                         }}>
                           {patient.name.charAt(0).toUpperCase()}
                         </div>

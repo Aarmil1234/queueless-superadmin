@@ -9,7 +9,6 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  useNavigate,
   useLocation,
   Navigate,
 } from "react-router-dom";
@@ -69,7 +68,7 @@ const readAuth = () => {
 };
 
 const AppRoutes = () => {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed] = useState(false);
   // Bumped by the sidebar's department switcher: remounts the open page so
   // it re-reads the departmentId cookie, without a full browser reload.
   const [departmentVersion, setDepartmentVersion] = useState(0);

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { apiRequest } from "../reusable";
-import moment from "moment";
 
 const PRIORITY_COLORS = {
   Emergency: { bg: "#fee2e2", text: "#dc2626" },
@@ -9,7 +8,7 @@ const PRIORITY_COLORS = {
 };
 
 const Queue = () => {
-  const [hospitalId, setHospitalId] = useState(null);
+  const [, setHospitalId] = useState(null);
   const [doctors, setDoctors] = useState([]);
   const [selectedDoctorId, setSelectedDoctorId] = useState("");
   const [queueData, setQueueData] = useState(null);

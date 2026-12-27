@@ -8,11 +8,9 @@ import {
   Edit3,
   FileText,
   Plus,
-  Filter,
   Search,
   Download,
   X,
-  CheckCircle,
   XCircle,
   Stethoscope,
   Activity

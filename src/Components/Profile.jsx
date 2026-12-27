@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import moment from "moment";
 import {
   Mail,
@@ -10,7 +9,6 @@ import {
   CalendarDays,
   Stethoscope,
   ShieldCheck,
-  KeyRound,
   Copy,
   Check,
   Link2,
@@ -90,7 +88,6 @@ const ProfileSkeleton = () => (
 );
 
 const Profile = () => {
-  const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

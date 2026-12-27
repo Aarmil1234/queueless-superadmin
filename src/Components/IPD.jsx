@@ -9,7 +9,6 @@ import DateRangeFilter, { EMPTY_DATE_RANGE, dateRangeKey, dateRangeParams } from
 import {
     FileText,
     Plus,
-    Save,
     X,
     Calendar,
     Clock,
@@ -18,7 +17,6 @@ import {
     Phone,
     Activity,
     Stethoscope,
-    AlertCircle,
     Search,
 } from "lucide-react";
 
@@ -42,10 +40,6 @@ const IPD = () => {
     // instructions and add form state
     const [instructions, setInstructions] = useState([]);
     const [showAddForm, setShowAddForm] = useState(false);
-    const [treatmentEntries, setTreatmentEntries] = useState([
-        { date: "", time: "", description: "" },
-    ]);
-
     // appointment / patient details from appointment API
     const [patientDetails, setPatientDetails] = useState(null);
     const [saving, setSaving] = useState(false);
@@ -194,68 +188,6 @@ const IPD = () => {
             appointmentTime: detail.appointmentTime || "—",
             raw: detail,
         };
-    };
-
-    // add more row for instructions form
-    const addTreatmentRow = () => {
-        setTreatmentEntries((prev) => [...prev, { date: "", time: "", description: "" }]);
-    };
-
-    const handleTreatmentChange = (index, field, value) => {
-        const updated = [...treatmentEntries];
-        updated[index][field] = value;
-        setTreatmentEntries(updated);
-    };
-
-    // Save instructions to backend
-    const handleSaveTreatments = async () => {
-        if (!selectedPatient) return;
-        setSaving(true);
-
-        try {
-            const formattedEntries = treatmentEntries
-                .map((t) => {
-                    let finalDateTime = null;
-                    if (t.date && t.time) {
-                        finalDateTime = moment(`${t.date} ${t.time}`, "YYYY-MM-DD HH:mm").format();
-                    } else if (t.date && !t.time) {
-                        finalDateTime = moment(t.date, "YYYY-MM-DD").startOf("day").format();
-                    } else {
-                        finalDateTime = null;
-                    }
-
-                    if (!t.description?.trim() && !finalDateTime) return null;
-
-                    return {
-                        dateTime: finalDateTime,
-                        description: t.description,
-                    };
-                })
-                .filter(Boolean);
-
-            if (formattedEntries.length === 0) {
-                alert("Please add at least one instruction with description or date/time.");
-                setSaving(false);
-                return;
-            }
-
-            const payload = {
-                ipdId: selectedPatient._id,
-                instructions: JSON.stringify(formattedEntries),
-            };
-
-            await apiRequest("post", "admin/ipd/addInstructions", payload, false);
-
-            alert("Instruction(s) saved successfully!");
-            setTreatmentEntries([{ date: "", time: "", description: "" }]);
-            setShowAddForm(false);
-            await fetchInstructions(selectedPatient._id);
-        } catch (err) {
-            console.error("Failed to save treatments:", err);
-            alert("Error saving instruction(s).");
-        } finally {
-            setSaving(false);
-        }
     };
 
     const dischargePatient = async () => {
@@ -615,7 +547,6 @@ const IPD = () => {
                                             <button
                                                 onClick={() => {
                                                     setShowAddForm(true);
-                                                    setTreatmentEntries([{ date: "", time: "", description: "" }]);
                                                 }}
                                                 style={addInstructionBtnStyle}
                                             >
@@ -697,15 +628,6 @@ const IPD = () => {
 /* ----------------------
    Helper Components + Styles
    ---------------------- */
-
-const SummaryRow = ({ label, value }) => (
-    <div style={{ marginBottom: 12 }}>
-        <p style={{ margin: "0 0 6px 0", fontSize: "0.8rem", color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-            {label}
-        </p>
-        <p style={{ margin: 0, fontWeight: 600, color: "#1f2937", lineHeight: 1.5 }}>{value || "—"}</p>
-    </div>
-);
 
 /* Styles */
 const thStyle = {

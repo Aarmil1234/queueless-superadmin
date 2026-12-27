@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { 
   Building2, 
   Users, 
-  MapPin, 
   AlertTriangle, 
   Search, 
   Filter, 
@@ -12,7 +11,7 @@ import {
   MoreVertical,
   Clock
 } from 'lucide-react';
-import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line } from 'recharts';
+import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const AdminDashboard = () => {
   const [searchTerm, setSearchTerm] = useState('');
