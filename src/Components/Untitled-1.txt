@@ -1,0 +1,6 @@
+cd "d:\queueless back\MedicareNew"
+$env:SEED_ADMIN_EMAIL="you@queueless.co.in"
+$env:SEED_ADMIN_PASSWORD="YourStrongPass@123"
+$env:SEED_ADMIN_NAME="Super Admin"
+$env:SEED_ADMIN_MOBILE="8849088819"
+node app/scripts/seedSuperAdmin.js
